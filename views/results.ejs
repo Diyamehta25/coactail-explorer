@@ -1,0 +1,17 @@
+<%- include('layout', { body: `
+  <section>
+    <h1>${title || 'Results'}</h1>
+    ${drinks.length === 0 ? `
+      <p>No drinks found. Try another term.</p>
+    ` : `
+      <div class="grid">
+        ${drinks.map(d => `
+          <a href="/drink/${d.idDrink}" class="card card-link">
+            <img src="${d.strDrinkThumb}" alt="${d.strDrink}" />
+            <h3>${d.strDrink}</h3>
+          </a>
+        `).join('')}
+      </div>
+    `}
+  </section>
+` }) %>

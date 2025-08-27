@@ -1,0 +1,23 @@
+<%- include('layout', { body: `
+  <article class="detail">
+    <div class="hero">
+      <img src="${drink.strDrinkThumb}" alt="${drink.strDrink}" />
+    </div>
+    <div class="info">
+      <h1>${drink.strDrink}</h1>
+      <p><strong>Category:</strong> ${drink.strCategory || '—'} · <strong>Alcoholic:</strong> ${drink.strAlcoholic || '—'} · <strong>Glass:</strong> ${drink.strGlass || '—'}</p>
+
+      <h2>Ingredients</h2>
+      <ul>
+        ${ingredients.map(it => `
+          <li>${it.measure ? it.measure + ' ' : ''}${it.ingredient}</li>
+        `).join('')}
+      </ul>
+
+      <h2>Instructions</h2>
+      <p>${drink.strInstructions || '—'}</p>
+
+      <p><a class="btn" href="/">← Back</a></p>
+    </div>
+  </article>
+` }) %>

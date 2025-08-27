@@ -1,0 +1,23 @@
+<%- include('layout', { body: `
+  <section>
+    <h1>Find your next drink</h1>
+    <div class="grid">
+      <form class="card" action="/search" method="get">
+        <h2>Search by name</h2>
+        <input type="text" name="q" placeholder="e.g., margarita" required />
+        <button class="btn" type="submit">Search</button>
+      </form>
+
+      <form class="card" action="/ingredient" method="get">
+        <h2>Filter by ingredient</h2>
+        <input type="text" name="i" placeholder="e.g., vodka" required />
+        <button class="btn" type="submit">Filter</button>
+      </form>
+
+      <div class="card center">
+        <h2>Feeling lucky?</h2>
+        <a class="btn" href="/random">Give me a random cocktail</a>
+      </div>
+    </div>
+  </section>
+` }) %>
